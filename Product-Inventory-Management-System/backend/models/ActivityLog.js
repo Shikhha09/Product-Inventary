@@ -45,3 +45,4 @@ ActivityLogSchema.index({ entity: 1, entityId: 1 });
 module.exports = mongoose.model('ActivityLog', ActivityLogSchema);
 
 
+

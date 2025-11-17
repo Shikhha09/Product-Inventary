@@ -10,21 +10,11 @@ const analyticsRoutes = require('./routes/analytics');
 const notificationRoutes = require('./routes/notifications');
 const activityLogRoutes = require('./routes/activityLogs');
 const bulkActionRoutes = require('./routes/bulkActions');
-
-// Load environment variables
 dotenv.config();
-
-// Connect to MongoDB
 connectDB();
-
-// Initialize Express app
 const app = express();
-
-// Middleware
 app.use(cors());
 app.use(express.json());
-
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -33,13 +23,9 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/activity-logs', activityLogRoutes);
 app.use('/api/bulk-actions', bulkActionRoutes);
-
-// Default route
 app.get('/', (req, res) => {
   res.send('Product Inventory Management System API');
 });
-
-// Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
